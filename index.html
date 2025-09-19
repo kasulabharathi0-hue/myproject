@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kasula Bharathi | Portfolio</title>
+    <meta name="description" content="Portfolio of Kasula Bharathi – Aspiring Data Scientist with a passion for technology and learning." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #0b0d10;
+        --card: #12161b;
+        --text: #e6e8eb;
+        --muted: #a3abb6;
+        --accent: #4f8cff;
+        --ring: rgba(79, 140, 255, 0.4);
+      }
+
+      * { box-sizing: border-box; }
+
+      html, body {
+        height: 100%;
+      }
+
+      body {
+        margin: 0;
+        font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji';
+        color: var(--text);
+        background: radial-gradient(1200px 800px at 80% -10%, #1b2330 0%, rgba(27,35,48,0) 60%),
+                    radial-gradient(900px 700px at -10% 20%, #18202a 0%, rgba(24,32,42,0) 60%),
+                    var(--bg);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      .container {
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+
+      .card {
+        width: 100%;
+        max-width: 880px;
+        background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+        border: 1px solid rgba(255,255,255,0.08);
+        backdrop-filter: blur(8px);
+        border-radius: 16px;
+        padding: 36px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+      }
+
+      .identity {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .avatar {
+        width: 64px;
+        height: 64px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--accent), #6ea3ff);
+        display: grid;
+        place-items: center;
+        color: white;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        box-shadow: 0 6px 16px var(--ring);
+      }
+
+      h1 {
+        font-size: 28px;
+        line-height: 1.2;
+        margin: 0;
+        font-weight: 700;
+      }
+
+      .meta {
+        color: var(--muted);
+        font-size: 14px;
+        margin-top: 4px;
+      }
+
+      .tagline {
+        margin-top: 16px;
+        font-size: 18px;
+        color: #d4d8dd;
+      }
+
+      .section {
+        margin-top: 24px;
+        padding: 16px 16px;
+        background: rgba(255,255,255,0.03);
+        border: 1px solid rgba(255,255,255,0.07);
+        border-radius: 12px;
+      }
+
+      .section-title {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 600;
+        font-size: 16px;
+        letter-spacing: 0.2px;
+        color: var(--text);
+        margin: 0 0 8px 0;
+      }
+
+      .section-title .icon {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        background: linear-gradient(135deg, var(--accent), #6ea3ff);
+        display: grid;
+        place-items: center;
+        box-shadow: 0 4px 12px var(--ring);
+      }
+
+      .objective-text {
+        margin: 0;
+        color: #d4d8dd;
+        line-height: 1.6;
+        font-size: 15px;
+      }
+
+      /* Education timeline */
+      .timeline {
+        position: relative;
+        margin-top: 8px;
+        padding-left: 24px;
+      }
+
+      .timeline::before {
+        content: '';
+        position: absolute;
+        left: 12px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: linear-gradient(
+          180deg,
+          rgba(255,255,255,0.18),
+          rgba(255,255,255,0.06)
+        );
+      }
+
+      .timeline-item {
+        position: relative;
+        padding: 14px 12px 14px 18px;
+        margin-left: 6px;
+      }
+
+      .timeline-item:not(:last-child) {
+        border-bottom: 1px dashed rgba(255,255,255,0.08);
+      }
+
+      .marker {
+        position: absolute;
+        left: -6px;
+        top: 20px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--accent), #6ea3ff);
+        box-shadow: 0 0 0 4px rgba(79,140,255,0.18);
+      }
+
+      .edu-title {
+        margin: 0;
+        font-weight: 600;
+        font-size: 15px;
+        color: var(--text);
+      }
+
+      .edu-meta {
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .edu-row {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .edu-time {
+        white-space: nowrap;
+        font-size: 13px;
+        color: #d4d8dd;
+        background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 999px;
+        padding: 6px 10px;
+      }
+
+      /* Skills */
+      .skills {
+        margin-top: 8px;
+        display: grid;
+        gap: 14px;
+      }
+
+      .skill-group {
+        padding: 10px 12px;
+        background: rgba(255,255,255,0.02);
+        border: 1px solid rgba(255,255,255,0.06);
+        border-radius: 10px;
+      }
+
+      .skill-heading {
+        margin: 0 0 10px 0;
+        font-size: 14px;
+        font-weight: 600;
+        color: #e9ecf1;
+        letter-spacing: 0.2px;
+      }
+
+      .skill-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 12px;
+        font-size: 13px;
+        color: var(--text);
+        background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 999px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      }
+
+      /* Certifications */
+      .certificate-card {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 16px;
+        background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+        border: 1px dashed rgba(255,255,255,0.12);
+        border-radius: 12px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+      }
+
+      .certificate-emblem {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, var(--accent), #6ea3ff);
+        display: grid;
+        place-items: center;
+        color: white;
+        box-shadow: 0 6px 16px var(--ring);
+        flex: 0 0 auto;
+      }
+
+      .certificate-text {
+        margin: 0;
+        line-height: 1.6;
+        color: #dfe3e8;
+        font-size: 14px;
+      }
+
+      /* Personal skills */
+      .traits {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 8px;
+      }
+
+      .trait-card {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 12px;
+        background: rgba(255,255,255,0.02);
+        border: 1px solid rgba(255,255,255,0.06);
+        border-radius: 10px;
+      }
+
+      .trait-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 9px;
+        background: linear-gradient(135deg, var(--accent), #6ea3ff);
+        display: grid;
+        place-items: center;
+        color: white;
+        box-shadow: 0 4px 12px var(--ring);
+        flex: 0 0 auto;
+      }
+
+      .trait {
+        margin: 0;
+        font-size: 14px;
+        color: #e6e8eb;
+      }
+
+      /* Languages */
+      .lang-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 8px;
+      }
+
+      .flag {
+        font-size: 14px;
+      }
+
+      @media (max-width: 800px) {
+        .traits {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 520px) {
+        .traits {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .contact {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 14px;
+        background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 999px;
+        font-size: 14px;
+        color: var(--text);
+      }
+
+      .pill a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .pill a:focus-visible,
+      .pill:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 6px var(--ring);
+      }
+
+      footer {
+        margin-top: 28px;
+        color: var(--muted);
+        font-size: 13px;
+        text-align: center;
+      }
+
+      @media (max-width: 600px) {
+        .card { padding: 24px; }
+        h1 { font-size: 24px; }
+        .tagline { font-size: 16px; }
+        .avatar { width: 56px; height: 56px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <section class="card" aria-label="Personal introduction">
+        <header>
+          <div class="identity">
+            <div class="avatar" aria-hidden="true">KB</div>
+            <div>
+              <h1>Kasula Bharathi</h1>
+              <div class="meta">Kurnool, India</div>
+            </div>
+          </div>
+          <div class="contact" role="list" aria-label="Contact details">
+            <div class="pill" role="listitem" aria-label="Phone">
+              <span>📞</span>
+              <a href="tel:+919490531944" title="Call">(+91) 9490531944</a>
+            </div>
+            <div class="pill" role="listitem" aria-label="Email">
+              <span>✉️</span>
+              <a href="mailto:kasulabharathi0@gmail.com" title="Email">kasulabharathi0@gmail.com</a>
+            </div>
+          </div>
+        </header>
+
+        <p class="tagline">Aspiring Data Scientist | Passion for Technology &amp; Learning</p>
+
+        <section class="section" aria-label="Objective">
+          <h2 class="section-title">
+            <span class="icon" aria-hidden="true">🎯</span>
+            <span>Objective</span>
+          </h2>
+          <p class="objective-text">
+            To secure a challenging position in a reputable organization to expand my learnings, knowledge, and skills. To utilize my training and contribute to company success.
+          </p>
+        </section>
+
+        <section class="section" aria-label="Education">
+          <h2 class="section-title">
+            <span class="icon" aria-hidden="true">🎓</span>
+            <span>Education</span>
+          </h2>
+          <div class="timeline">
+            <div class="timeline-item">
+              <span class="marker" aria-hidden="true"></span>
+              <div class="edu-row">
+                <p class="edu-title">B.Tech in CSE (Data Science)</p>
+                <span class="edu-time">Oct 2022–Present</span>
+              </div>
+              <div class="edu-meta">St Johns College of Engineering &amp; Technology • CGPA: 8.05</div>
+            </div>
+
+            <div class="timeline-item">
+              <span class="marker" aria-hidden="true"></span>
+              <div class="edu-row">
+                <p class="edu-title">Intermediate</p>
+                <span class="edu-time">2020–2022</span>
+              </div>
+              <div class="edu-meta">Govt. Junior College for Girls • Grade: 55%</div>
+            </div>
+
+            <div class="timeline-item">
+              <span class="marker" aria-hidden="true"></span>
+              <div class="edu-row">
+                <p class="edu-title">SSC</p>
+                <span class="edu-time">2019–2020</span>
+              </div>
+              <div class="edu-meta">ZP High School • GPA: 97%</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" aria-label="Technical Skills">
+          <h2 class="section-title">
+            <span class="icon" aria-hidden="true">🧰</span>
+            <span>Technical Skills</span>
+          </h2>
+          <div class="skills">
+            <div class="skill-group">
+              <p class="skill-heading">Programming</p>
+              <div class="skill-badges">
+                <span class="badge">C</span>
+                <span class="badge">Python</span>
+                <span class="badge">JavaScript</span>
+              </div>
+            </div>
+
+            <div class="skill-group">
+              <p class="skill-heading">Web Technologies</p>
+              <div class="skill-badges">
+                <span class="badge">HTML/CSS</span>
+                <span class="badge">Bootstrap</span>
+              </div>
+            </div>
+
+            <div class="skill-group">
+              <p class="skill-heading">Databases</p>
+              <div class="skill-badges">
+                <span class="badge">MySQL</span>
+              </div>
+            </div>
+
+            <div class="skill-group">
+              <p class="skill-heading">Tools</p>
+              <div class="skill-badges">
+                <span class="badge">Excel</span>
+                <span class="badge">Word</span>
+                <span class="badge">PowerPoint</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" aria-label="Certifications">
+          <h2 class="section-title">
+            <span class="icon" aria-hidden="true">🏅</span>
+            <span>Certifications</span>
+          </h2>
+          <div class="certificate-card" role="list" aria-label="Certificates">
+            <div class="certificate-emblem" aria-hidden="true">✔️</div>
+            <p class="certificate-text" role="listitem">
+              <strong>Overview of Geocomputation and Geo-web Services</strong> — Online course by <strong>IIRS, ISRO</strong>
+            </p>
+          </div>
+        </section>
+
+        <section class="section" aria-label="Personal Skills">
+          <h2 class="section-title">
+            <span class="icon" aria-hidden="true">🌟</span>
+            <span>Personal Skills</span>
+          </h2>
+          <div class="traits">
+            <div class="trait-card">
+              <div class="trait-icon" aria-hidden="true">💬</div>
+              <p class="trait">Communication Skills — clear, confident, and empathetic communication.</p>
+            </div>
+            <div class="trait-card">
+              <div class="trait-icon" aria-hidden="true">🤝</div>
+              <p class="trait">Teamwork — collaborative, reliable, and supportive in group settings.</p>
+            </div>
+            <div class="trait-card">
+              <div class="trait-icon" aria-hidden="true">🧭</div>
+              <p class="trait">Leadership — ability to guide, motivate, and take initiative.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" aria-label="Languages Known">
+          <h2 class="section-title">
+            <span class="icon" aria-hidden="true">🌐</span>
+            <span>Languages Known</span>
+          </h2>
+          <div class="lang-badges">
+            <span class="badge"><span class="flag" aria-hidden="true">🇬🇧</span> English</span>
+            <span class="badge"><span class="flag" aria-hidden="true">🇮🇳</span> Telugu</span>
+            <span class="badge"><span class="flag" aria-hidden="true">🇮🇳</span> Kannada</span>
+          </div>
+        </section>
+
+        <section class="section" aria-label="Hobbies and Interests">
+          <h2 class="section-title">
+            <span class="icon" aria-hidden="true">🎯</span>
+            <span>Hobbies &amp; Interests</span>
+          </h2>
+          <div class="skill-badges">
+            <span class="badge">📚 Reading Books</span>
+            <span class="badge">🎵 Listening to Music</span>
+          </div>
+        </section>
+
+        <footer>
+          <div class="contact" role="list" aria-label="Footer contact">
+            <div class="pill" role="listitem" aria-label="Phone">
+              <span>📞</span>
+              <a href="tel:+919490531944" title="Call">(+91) 9490531944</a>
+            </div>
+            <div class="pill" role="listitem" aria-label="Email">
+              <span>✉️</span>
+              <a href="mailto:kasulabharathi0@gmail.com" title="Email">kasulabharathi0@gmail.com</a>
+            </div>
+          </div>
+          <div style="margin-top:12px; color:#c9ced6;">Thank you for visiting!</div>
+          <div class="meta" style="margin-top:8px;">© <span id="year"></span> Kasula Bharathi</div>
+        </footer>
+      </section>
+    </main>
+
+    <script>
+      const yearElement = document.getElementById('year');
+      const currentYear = new Date().getFullYear();
+      if (yearElement) yearElement.textContent = String(currentYear);
+    </script>
+  </body>
+  </html>
+
+
